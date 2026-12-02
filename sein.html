@@ -908,7 +908,7 @@ table.tbl tr:hover td{background:#1C2128}
   </div>
   <script>
   // ===== 가격탭 데이터 (Slack 업무보고 기반: 김선이=인산칼슘, 왕려원=아미노산/보호지방, 성유진=비타민) =====
-  // PRICE_LAST_CHECKED: 2026-12-02 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
+  // PRICE_LAST_CHECKED: 2026-12-03 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
   const PRICE_DATA = [
     {cat:'인산칼슘',person:'김선이',name:'MCP 소포장',price:'830',unit:'$/톤 · CHANHEN(160톤,LC개설)',color:'blue',badge:'▼ $1,010→$830',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'MCP 톤백과립',price:'815',unit:'$/톤 · CHANHEN(400톤,LC개설)',color:'blue',badge:'▼ $840→$815',trend:'dn'},
@@ -1595,6 +1595,16 @@ const CLIENT_DATA = [
     ],
     note:'-'
   },
+  {
+    name:'글로벌코리아', type:'dist', region:'-',
+    contact:'-',
+    items:['나노비타믹스'],
+    lastVisit:'2026-12-02', lastOrder:'2026-12-02',
+    orders:[
+      {d:'2026-12-02',item:'나노비타믹스',qty:'20kg',price:'8,000원'},
+    ],
+    note:'-'
+  },
 ];
 
 (function(){
@@ -1704,6 +1714,8 @@ const CLIENT_DATA = [
 
 <script>
 const ORDERS=[
+  // ===== 12월 =====
+  {d:'2026-12-02',c:'글로벌코리아',item:'나노비타믹스',qty:'20kg',price:'8,000원',eta:'12/3(목)',st:'wait'},
   // ===== 11월 =====
   {d:'2026-11-30',c:'변광주 대표',item:'이지스타터',qty:'40kg',price:'4,000원/kg',eta:'12/1(화)',st:'wait'},
   {d:'2026-11-30',c:'오앤티',item:'메치오닌',qty:'12,000kg',price:'4,600원/kg',eta:'12/2(수)',st:'wait'},
