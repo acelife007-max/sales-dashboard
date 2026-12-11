@@ -908,13 +908,13 @@ table.tbl tr:hover td{background:#1C2128}
   </div>
   <script>
   // ===== 가격탭 데이터 (Slack 업무보고 기반: 김선이=인산칼슘, 왕려원=아미노산/보호지방, 성유진=비타민) =====
-  // PRICE_LAST_CHECKED: 2026-12-10 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
+  // PRICE_LAST_CHECKED: 2026-12-12 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
   const PRICE_DATA = [
     {cat:'인산칼슘',person:'김선이',name:'MCP 소포장',price:'800',unit:'$/톤 · CHANHEN(120톤,계약완료)',color:'blue',badge:'▼ $830→$800',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'MCP 톤백과립',price:'815',unit:'$/톤 · CHANHEN(400톤,LC개설)',color:'blue',badge:'▼ $840→$815',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'MDCP',price:'742',unit:'$/톤 · SINOCHEM(300톤,계약진행)',color:'cyan',badge:'▼ $820→$742',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'TCP 참고',price:'630',unit:'$/톤 · SUNCHEM hengchang 견적',color:'muted',badge:'▲ $620→$630',trend:'up'},
-    {cat:'인산칼슘',person:'김선이',name:'DCP 참고',price:'692',unit:'$/톤 · SUNCHEM·Xinlin CIF부산(그래뉼,계약완료)',color:'muted',badge:'▼ $715→$692',trend:'dn'},
+    {cat:'인산칼슘',person:'김선이',name:'DCP 참고',price:'680',unit:'$/톤 · SUNCHEM·Xinlin CIF부산(TT75일,그래뉼견적)',color:'muted',badge:'▼ $692→$680',trend:'dn'},
     {cat:'아미노산/보호지방',person:'왕려원',name:'발린 (Valine)',price:'1,365',unit:'$/톤 · Meihua 통관완료',color:'red',badge:'▼ $1,445→$1,365',trend:'dn'},
     {cat:'아미노산/보호지방',person:'왕려원',name:'메가풋 지대',price:'1,142',unit:'$/톤 · Green nature',color:'amber',badge:'▲ LC개설',trend:'up'},
     {cat:'아미노산/보호지방',person:'왕려원',name:'라이신황산염 톤백',price:'570',unit:'$/톤 · UNION',color:'blue',badge:'▲ $550→$570',trend:'up'},
@@ -931,6 +931,7 @@ table.tbl tr:hover td{background:#1C2128}
     {cat:'비타민',person:'성유진',name:'VC97%',price:'2.8',unit:'$/kg · 비타민시황(8MT,CIF)',color:'purple',badge:'▼ $3.8→$2.8',trend:'dn'},
   ];
   const PRICE_HISTORY = [
+    {item:'DCP 참고 (SUNCHEM·Xinlin)',prev:'$692/톤',latest:'$680/톤',trend:'dn',label:'▼ $692→$680'},
     {item:'MCP 소포장 (CHANHEN)',prev:'$830/톤',latest:'$800/톤',trend:'dn',label:'▼ $830→$800'},
     {item:'VC97% (성유진)',prev:'$3.8/kg',latest:'$2.8/kg',trend:'dn',label:'▼ $3.8→$2.8'},
     {item:'MCP 소포장 (CHANHEN)',prev:'$1,010/톤',latest:'$830/톤',trend:'dn',label:'▼ $1,010→$830'},
@@ -1487,8 +1488,9 @@ const CLIENT_DATA = [
     name:'경북수산', type:'dist', region:'-',
     contact:'-',
     items:['비타민E','비타민97%'],
-    lastVisit:'2026-11-16', lastOrder:'2026-11-16',
+    lastVisit:'2026-11-16', lastOrder:'2026-12-11',
     orders:[
+      {d:'2026-12-11',item:'비타민E',qty:'25kg',price:'18,000원/kg'},
       {d:'2026-11-16',item:'비타민97%',qty:'1포',price:'6,300원/kg'},
       {d:'2026-10-22',item:'비타민E',qty:'1포',price:'18,000원/kg'},
       {d:'2026-10-15',item:'비타민E',qty:'3포',price:'18,000원/kg'},
@@ -1729,6 +1731,7 @@ const CLIENT_DATA = [
 <script>
 const ORDERS=[
   // ===== 12월 =====
+  {d:'2026-12-11',c:'경북수산',item:'비타민E',qty:'25kg',price:'18,000원/kg',eta:'12/12(토)',st:'wait'},
   {d:'2026-12-09',c:'김일준 대표(경주)',item:'ECM40',qty:'670kg',price:'1,700원/kg',eta:'12/10(목)',st:'wait'},
   {d:'2026-12-08',c:'코리아에프앤에프',item:'대두박',qty:'25,000kg',price:'710원',eta:'12/10(목)',st:'wait'},
   {d:'2026-12-07',c:'통일동물병원',item:'설사72',qty:'5box',price:'7,000원(VAT별도)',eta:'12/8(화)',st:'wait'},
@@ -1952,6 +1955,9 @@ function renderOrders(rows){
 
 // ===== 방문 캘린더 데이터 (Slack 업무보고 기반, 박제영) =====
 const VISITS = [
+  {d:'2026-12-10',c:'영광가축약품',cat:'dist'},
+  {d:'2026-12-10',c:'한우협회 김해시지부',cat:'dist'},
+  {d:'2026-12-10',c:'미소인터내셔널',cat:'dist'},
   {d:'2026-11-17',c:'부경양돈',cat:'farm'},
   {d:'2026-11-17',c:'김해축협',cat:'dist'},
   {d:'2026-11-17',c:'코리아에프앤에프',cat:'dist'},
@@ -2683,6 +2689,9 @@ const BID_DATA = [
   {date:'2026-12-03', client:'은진바이오', item:'비타민원료 오퍼(VE·VAD3·Biotin) 27년 상반기분', qty:'VE 100T·VAD3 8T·Biotin 10T', sein_price:'VE $4.7·VAD3 $14.7·Biotin $3.2', winner:'세인 3품목 판매 확정(VE $4.7 100T / VAD3 $14.7 8T / Biotin $3.2 10T)', winner_price:'VE $4.7·VAD3 $14.7·Biotin $3.2', result:'won', note:'27년 상반기중 분할 선적 요청'},
   {date:'2026-12-03', client:'한국썸벹', item:'비타민원료 오퍼(VE·VB6) 27년 1분기분', qty:'VE 20T·VB6 1T', sein_price:'VE $4.7·VB6 $12', winner:'세인 낙찰(VE $4.7 20T / VB6 $12 1T)', winner_price:'VE $4.7·VB6 $12', result:'won', note:'VE 20T 추가요청 -> $4.9'},
   {date:'2026-12-09', client:'부산바이오', item:'2027년 1분기 메치오닌 입찰(분말·액상)', qty:'-', sein_price:'-', winner:'분말-세인 낙찰 / 액상-피드바이오텍 낙찰(NHU제품 한국썸벹 경유 세인 공급)', winner_price:'-', result:'won', note:'분말은 세인 직접낙찰(2위 에보닉·3위 쓰미토모 $0.1차이·4위 CUC). 액상은 피드바이오텍이 명목낙찰이나 NHU제품을 한국썸벹 경유해 세인이 공급 확정, 경제적으로 세인 수주'},
+  {date:'2026-12-10', client:'에이티면역', item:'아미노산 입찰(황산염라이신)', qty:'-', sein_price:'-', winner:'CSF 낙찰(Meihua 830원) / 은진(Meihua 890원)', winner_price:'830원', result:'lost', note:'CSF·은진 Meihua 경쟁'},
+  {date:'2026-12-10', client:'에이티면역', item:'아미노산 입찰(트레오닌)', qty:'-', sein_price:'-', winner:'CSF 낙찰(Meihua 1,340원) / 은진(Meihua 1,390원)', winner_price:'1,340원', result:'lost', note:'CSF·은진 Meihua 경쟁'},
+  {date:'2026-12-10', client:'에이티면역', item:'아미노산 입찰(발린)', qty:'-', sein_price:'Meihua 1,930원', winner:'아이넷피드 낙찰(Eppen 1,880원)', winner_price:'1,880원', result:'lost', note:'아이넷피드 Eppen, 세인 Meihua 1,930원 참여'},
 ];
 
 function renderBids(data){
