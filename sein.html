@@ -908,7 +908,7 @@ table.tbl tr:hover td{background:#1C2128}
   </div>
   <script>
   // ===== 가격탭 데이터 (Slack 업무보고 기반: 김선이=인산칼슘, 왕려원=아미노산/보호지방, 성유진=비타민) =====
-  // PRICE_LAST_CHECKED: 2026-12-12 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
+  // PRICE_LAST_CHECKED: 2026-12-13 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
   const PRICE_DATA = [
     {cat:'인산칼슘',person:'김선이',name:'MCP 소포장',price:'800',unit:'$/톤 · CHANHEN(120톤,계약완료)',color:'blue',badge:'▼ $830→$800',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'MCP 톤백과립',price:'815',unit:'$/톤 · CHANHEN(400톤,LC개설)',color:'blue',badge:'▼ $840→$815',trend:'dn'},
@@ -2692,6 +2692,7 @@ const BID_DATA = [
   {date:'2026-12-10', client:'에이티면역', item:'아미노산 입찰(황산염라이신)', qty:'-', sein_price:'-', winner:'CSF 낙찰(Meihua 830원) / 은진(Meihua 890원)', winner_price:'830원', result:'lost', note:'CSF·은진 Meihua 경쟁'},
   {date:'2026-12-10', client:'에이티면역', item:'아미노산 입찰(트레오닌)', qty:'-', sein_price:'-', winner:'CSF 낙찰(Meihua 1,340원) / 은진(Meihua 1,390원)', winner_price:'1,340원', result:'lost', note:'CSF·은진 Meihua 경쟁'},
   {date:'2026-12-10', client:'에이티면역', item:'아미노산 입찰(발린)', qty:'-', sein_price:'Meihua 1,930원', winner:'아이넷피드 낙찰(Eppen 1,880원)', winner_price:'1,880원', result:'lost', note:'아이넷피드 Eppen, 세인 Meihua 1,930원 참여'},
+  {date:'2026-12-11', client:'나람사료', item:'아미노산 입찰(황산염라이신·트레오닌·트립토판50%) 1분기', qty:'1분기', sein_price:'참여', winner:'황산염라이신-해우 910원 낙찰 / 트레오닌-이앤티 1,410원 낙찰(세인제품) / 트립토판50%-이앤티 낙찰', winner_price:'황라 910원·트레오닌 1,410원', result:'won', note:'트레오닌은 이앤티 명목낙찰이나 세인제품으로 공급(딜러경유 세인 수주). 황산염라이신·트립토판50%는 탈락. 발린은 결과 미발표(세인 2,050원 참여중)'},
 ];
 
 function renderBids(data){
