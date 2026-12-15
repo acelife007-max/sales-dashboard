@@ -908,7 +908,7 @@ table.tbl tr:hover td{background:#1C2128}
   </div>
   <script>
   // ===== 가격탭 데이터 (Slack 업무보고 기반: 김선이=인산칼슘, 왕려원=아미노산/보호지방, 성유진=비타민) =====
-  // PRICE_LAST_CHECKED: 2026-12-15 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
+  // PRICE_LAST_CHECKED: 2026-12-16 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
   const PRICE_DATA = [
     {cat:'인산칼슘',person:'김선이',name:'MCP 소포장',price:'800',unit:'$/톤 · CHANHEN(120톤,계약완료)',color:'blue',badge:'▼ $830→$800',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'MCP 톤백과립',price:'815',unit:'$/톤 · CHANHEN(400톤,LC개설)',color:'blue',badge:'▼ $840→$815',trend:'dn'},
@@ -1323,7 +1323,7 @@ const CLIENT_DATA = [
     name:'합천돼지자가', type:'farm', region:'경남',
     contact:'-',
     items:['DCP','염화콜린'],
-    lastVisit:'2026-11-10', lastOrder:'2026-11-10',
+    lastVisit:'2026-12-14', lastOrder:'2026-11-10',
     orders:[
       {d:'2026-11-10',item:'DCP',qty:'27,000kg',price:'-'},
       {d:'2026-04-27',item:'DCP',qty:'27,000kg',price:'-'},
@@ -1488,7 +1488,7 @@ const CLIENT_DATA = [
     name:'경북수산', type:'dist', region:'-',
     contact:'-',
     items:['비타민E','비타민97%'],
-    lastVisit:'2026-11-16', lastOrder:'2026-12-11',
+    lastVisit:'2026-12-11', lastOrder:'2026-12-11',
     orders:[
       {d:'2026-12-11',item:'비타민E',qty:'25kg',price:'18,000원/kg'},
       {d:'2026-11-16',item:'비타민97%',qty:'1포',price:'6,300원/kg'},
@@ -2549,6 +2549,12 @@ const VISITS = [
   {d:'2026-12-09',c:'울산한우협회',cat:'dist'},
   {d:'2026-12-09',c:'경주농장',cat:'farm'},
   {d:'2026-12-09',c:'부경양돈',cat:'farm'},
+  {d:'2026-12-11',c:'지원동물병원',cat:'hosp'},
+  {d:'2026-12-11',c:'거창축협 동물병원',cat:'hosp'},
+  {d:'2026-12-11',c:'경북수산',cat:'dist'},
+  {d:'2026-12-14',c:'합천돼지자가',cat:'dist'},
+  {d:'2026-12-14',c:'합천돼지자가',cat:'dist'},
+  {d:'2026-12-14',c:'경주농장',cat:'farm'},
 ];
 const HOLIDAYS = [
   {d:'2026-01-01',label:'신정'},
