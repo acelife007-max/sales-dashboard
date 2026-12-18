@@ -908,7 +908,7 @@ table.tbl tr:hover td{background:#1C2128}
   </div>
   <script>
   // ===== 가격탭 데이터 (Slack 업무보고 기반: 김선이=인산칼슘, 왕려원=아미노산/보호지방, 성유진=비타민) =====
-  // PRICE_LAST_CHECKED: 2026-12-18 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
+  // PRICE_LAST_CHECKED: 2026-12-19 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
   const PRICE_DATA = [
     {cat:'인산칼슘',person:'김선이',name:'MCP 소포장',price:'800',unit:'$/톤 · CHANHEN(120톤,계약완료)',color:'blue',badge:'▼ $830→$800',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'MCP 톤백과립',price:'815',unit:'$/톤 · CHANHEN(400톤,LC개설)',color:'blue',badge:'▼ $840→$815',trend:'dn'},
@@ -1228,6 +1228,16 @@ table.tbl tr:hover td{background:#1C2128}
 <script>
 // ===== 거래처 카드 데이터 (Slack 발주 확인 기반) =====
 const CLIENT_DATA = [
+  {
+    name:'허증영 대표', type:'farm', region:'경남',
+    contact:'-',
+    items:['설사72'],
+    lastVisit:'2026-12-18', lastOrder:'2026-12-18',
+    orders:[
+      {d:'2026-12-18',item:'설사72',qty:'2box',price:'10,000원/kg'},
+    ],
+    note:'-'
+  },
   {
     name:'송정축산 박기철 대표', type:'farm', region:'-',
     contact:'-',
@@ -1731,6 +1741,7 @@ const CLIENT_DATA = [
 <script>
 const ORDERS=[
   // ===== 12월 =====
+  {d:'2026-12-18',c:'허증영 대표',item:'설사72',qty:'2box',price:'10,000원/kg',eta:'12/19(토)',st:'wait'},
   {d:'2026-12-11',c:'경북수산',item:'비타민E',qty:'25kg',price:'18,000원/kg',eta:'12/12(토)',st:'wait'},
   {d:'2026-12-09',c:'김일준 대표(경주)',item:'ECM40',qty:'670kg',price:'1,700원/kg',eta:'12/10(목)',st:'wait'},
   {d:'2026-12-08',c:'코리아에프앤에프',item:'대두박',qty:'25,000kg',price:'710원',eta:'12/10(목)',st:'wait'},
@@ -1955,6 +1966,13 @@ function renderOrders(rows){
 
 // ===== 방문 캘린더 데이터 (Slack 업무보고 기반, 박제영) =====
 const VISITS = [
+  {d:'2026-12-16',c:'창녕축협 경제사업소',cat:'dist'},
+  {d:'2026-12-16',c:'한우협회 하동군지부',cat:'dist'},
+  {d:'2026-12-16',c:'만포축산',cat:'farm'},
+  {d:'2026-12-16',c:'오앤티',cat:'dist'},
+  {d:'2026-12-15',c:'사료BU 회의',cat:'special'},
+  {d:'2026-12-15',c:'뉴세인 2.0 관련 사항 공유',cat:'special'},
+  {d:'2026-12-15',c:'임신톡 관련 논의',cat:'special'},
   {d:'2026-12-10',c:'영광가축약품',cat:'dist'},
   {d:'2026-12-10',c:'한우협회 김해시지부',cat:'dist'},
   {d:'2026-12-10',c:'미소인터내셔널',cat:'dist'},
@@ -2699,6 +2717,8 @@ const BID_DATA = [
   {date:'2026-12-10', client:'에이티면역', item:'아미노산 입찰(트레오닌)', qty:'-', sein_price:'-', winner:'CSF 낙찰(Meihua 1,340원) / 은진(Meihua 1,390원)', winner_price:'1,340원', result:'lost', note:'CSF·은진 Meihua 경쟁'},
   {date:'2026-12-10', client:'에이티면역', item:'아미노산 입찰(발린)', qty:'-', sein_price:'Meihua 1,930원', winner:'아이넷피드 낙찰(Eppen 1,880원)', winner_price:'1,880원', result:'lost', note:'아이넷피드 Eppen, 세인 Meihua 1,930원 참여'},
   {date:'2026-12-11', client:'나람사료', item:'아미노산 입찰(황산염라이신·트레오닌·트립토판50%) 1분기', qty:'1분기', sein_price:'참여', winner:'황산염라이신-해우 910원 낙찰 / 트레오닌-이앤티 1,410원 낙찰(세인제품) / 트립토판50%-이앤티 낙찰', winner_price:'황라 910원·트레오닌 1,410원', result:'won', note:'트레오닌은 이앤티 명목낙찰이나 세인제품으로 공급(딜러경유 세인 수주). 황산염라이신·트립토판50%는 탈락. 발린은 결과 미발표(세인 2,050원 참여중)'},
+  {date:'2026-12-18', client:'우성사료', item:'아미노산 입찰(황산염라이신) 27년 1분기', qty:'3개월', sein_price:'-', winner:'해우 낙찰 873원(경산공장 공급)', winner_price:'873원', result:'lost', note:'가야바이오 물량중 추가 100톤 공급 확정(별도 공급분, 세인 관련성 불명확)'},
+  {date:'2026-12-18', client:'우성사료', item:'아미노산 입찰(트레오닌) 27년 1분기', qty:'3개월', sein_price:'-', winner:'해우 낙찰 1,440원(경산공장 공급)', winner_price:'1,440원', result:'lost', note:'가야바이오 물량중 추가 50톤 공급 확정(별도 공급분, 세인 관련성 불명확)'},
 ];
 
 function renderBids(data){
