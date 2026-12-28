@@ -908,7 +908,7 @@ table.tbl tr:hover td{background:#1C2128}
   </div>
   <script>
   // ===== 가격탭 데이터 (Slack 업무보고 기반: 김선이=인산칼슘, 왕려원=아미노산/보호지방, 성유진=비타민) =====
-  // PRICE_LAST_CHECKED: 2026-12-28 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
+  // PRICE_LAST_CHECKED: 2026-12-29 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
   const PRICE_DATA = [
     {cat:'인산칼슘',person:'김선이',name:'MCP 소포장',price:'800',unit:'$/톤 · CHANHEN(120톤,계약완료)',color:'blue',badge:'▼ $830→$800',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'MCP 톤백과립',price:'815',unit:'$/톤 · CHANHEN(400톤,LC개설)',color:'blue',badge:'▼ $840→$815',trend:'dn'},
@@ -1228,6 +1228,16 @@ table.tbl tr:hover td{background:#1C2128}
 <script>
 // ===== 거래처 카드 데이터 (Slack 발주 확인 기반) =====
 const CLIENT_DATA = [
+  {
+    name:'중앙약품', type:'dist', region:'경북',
+    contact:'-',
+    items:['나노비타믹스'],
+    lastVisit:'2026-12-28', lastOrder:'2026-12-28',
+    orders:[
+      {d:'2026-12-28',item:'나노비타믹스',qty:'60kg',price:'8,000원'},
+    ],
+    note:'-'
+  },
   {
     name:'허증영 대표', type:'farm', region:'경남',
     contact:'-',
@@ -1762,6 +1772,7 @@ const CLIENT_DATA = [
 <script>
 const ORDERS=[
   // ===== 12월 =====
+  {d:'2026-12-28',c:'중앙약품',item:'나노비타믹스',qty:'60kg',price:'8,000원',eta:'12/29(화)',st:'wait'},
   {d:'2026-12-24',c:'오앤티(케이씨피드)',item:'염산염라이신',qty:'8,000kg',price:'1,450원',eta:'12/29(화)',st:'wait'},
   {d:'2026-12-24',c:'미기재(부산)',item:'임신톡',qty:'2box',price:'샘플',eta:'12/28(월)',st:'wait'},
   {d:'2026-12-22',c:'우일축산약품(장안농장)',item:'나노비타믹스',qty:'80kg',price:'8,000원/kg',eta:'12/23(수)',st:'wait'},
