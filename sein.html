@@ -908,7 +908,7 @@ table.tbl tr:hover td{background:#1C2128}
   </div>
   <script>
   // ===== 가격탭 데이터 (Slack 업무보고 기반: 김선이=인산칼슘, 왕려원=아미노산/보호지방, 성유진=비타민) =====
-  // PRICE_LAST_CHECKED: 2026-12-31 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
+  // PRICE_LAST_CHECKED: 2027-01-01 (자동 동기화 루틴이 매일 갱신 - 이 날짜 이후 업무보고만 확인)
   const PRICE_DATA = [
     {cat:'인산칼슘',person:'김선이',name:'MCP 소포장',price:'800',unit:'$/톤 · CHANHEN(120톤,계약완료)',color:'blue',badge:'▼ $830→$800',trend:'dn'},
     {cat:'인산칼슘',person:'김선이',name:'MCP 톤백과립',price:'815',unit:'$/톤 · CHANHEN(400톤,LC개설)',color:'blue',badge:'▼ $840→$815',trend:'dn'},
@@ -2787,6 +2787,8 @@ const BID_DATA = [
   {date:'2026-12-29', client:'부경양돈', item:'아미노산 입찰(메치오닌)', qty:'5개 업체 참가', sein_price:'참여', winner:'희우코리아 낙찰 3,970원', winner_price:'3,970원', result:'lost', note:'세인·CSF·희우·이앤티·인섹트바이오텍 참여'},
   {date:'2026-12-29', client:'부경양돈', item:'아미노산 입찰(트레오닌)', qty:'6개 업체 참가', sein_price:'참여', winner:'희우코리아 낙찰 1,260원', winner_price:'1,260원', result:'lost', note:'세인·CSF·희우·이앤티·세계로·인섹트바이오텍 참여'},
   {date:'2026-12-29', client:'양주축협', item:'메치오닌 입찰', qty:'-', sein_price:'-', winner:'뉴브리드 낙찰(NHU 제품)', winner_price:'-', result:'lost', note:'이재석 부사장 보고 기준, 세인 참여여부 명시 안됨'},
+  {date:'2026-12-30', client:'동원팜스', item:'원료입찰(MDCP) 3개월', qty:'3개월', sein_price:'낙찰', winner:'세인 낙찰', winner_price:'-', result:'won', note:'이재석 부사장 보고 기준(보고서상 작성일자 12/29로 기재되었으나 12/31 오전 게시되어 12/30 보고로 판단, 확인 필요)'},
+  {date:'2026-12-30', client:'동원팜스', item:'원료입찰(트레오닌) 3개월', qty:'3개월', sein_price:'참여', winner:'이지홀딩스 낙찰', winner_price:'-', result:'lost', note:'이재석 부사장 보고 기준(보고서상 작성일자 12/29로 기재되었으나 12/31 오전 게시되어 12/30 보고로 판단, 확인 필요)'},
 ];
 
 function renderBids(data){
